@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASquare Technologies - Professional Mock Test Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #a10663 0%, #fc6767 100%);
+            --secondary-gradient: linear-gradient(135deg, #ff6eb4 0%, #ff8ecd 100%);
+            --success-gradient: linear-gradient(135deg, #ff5e7d 0%, #ff8a98 100%);
+            --warning-gradient: linear-gradient(135deg, #fff6e6 0%, #ffd6cc 100%);
+            --background: #faf5f8;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --text-primary: #4a1e35;
+            --text-secondary: #7d3c5c;
+            --text-muted: #a76c89;
+            --border-color: #f2d9e6;
+            --shadow-sm: 0 4px 6px -1px rgba(156, 39, 176, 0.1), 0 2px 4px -1px rgba(156, 39, 176, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(156, 39, 176, 0.1), 0 10px 10px -5px rgba(156, 39, 176, 0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(156, 39, 176, 0.25);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--primary-gradient);
+            padding: 20px 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="25" cy="75" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo i {
+            font-size: 32px;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .logo-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-top: -5px;
+        }
+
+        .page {
+            display: none;
+            padding: 40px 0;
+            flex: 1;
+        }
+
+        .active-page {
+            display: block;
+            animation: slideInUp 0.6s var(--bounce);
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 3rem;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .intro-text {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .subject-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover::before {
+            left: 100%;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+
+        .subject-card:nth-child(1) .subject-icon { background: var(--primary-gradient); }
+        .subject-card:nth-child(2) .subject-icon { background: var(--secondary-gradient); }
+        .subject-card:nth-child(3) .subject-icon { background: var(--success-gradient); }
+        .subject-card:nth-child(4) .subject-icon { background: var(--warning-gradient); color: var(--text-primary); }
+
+        .subject-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 32px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .subject-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .subject-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        .subject-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .instructions-container, .question-container, .result-container {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .instructions-list {
+            list-style-type: none;
+            margin: 30px 0;
+        }
+
+        .instructions-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: var(--transition);
+        }
+
+        .instructions-list li:hover {
+            background: rgba(236, 0, 140, 0.05);
+            margin: 0 -20px;
+            padding-left: 35px;
+            border-radius: 10px;
+        }
+
+        .instructions-list li i {
+            color: #ec008c;
+            width: 20px;
+            text-align: center;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: var(--transition);
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #fdf2f8;
+            border-color: #ec008c;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #f2d9e6;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(45deg, rgba(255,255,255,.2) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.2) 50%, rgba(255,255,255,.2) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: move 2s linear infinite;
+        }
+
+        @keyframes move {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--warning-gradient);
+            color: #7c2d12;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 0 auto 30px;
+            width: fit-content;
+            box-shadow: var(--shadow-sm);
+            animation: timerPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer.warning {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            animation: timerWarning 1s ease-in-out infinite;
+        }
+
+        @keyframes timerWarning {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            padding: 18px 24px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .option:hover {
+            border-color: #ec008c;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #ec008c;
+            background: linear-gradient(135deg, rgba(236, 0, 140, 0.1) 0%, rgba(252, 103, 103, 0.1) 100%);
+            color: #ec008c;
+            transform: scale(1.02);
+        }
+
+        .option.selected::before {
+            left: 0;
+            opacity: 0.1;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-container {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            background: var(--success-gradient);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            animation: scoreReveal 1s var(--bounce) 0.5s both;
+        }
+
+        @keyframes scoreReveal {
+            0% { 
+                opacity: 0;
+                transform: scale(0) rotate(-180deg); 
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1) rotate(0deg); 
+            }
+        }
+
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .score-total {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-top: -5px;
+        }
+
+        .badge {
+            margin: 30px auto;
+            width: fit-content;
+            padding: 12px 24px;
+            background: var(--warning-gradient);
+            color: #7c2d12;
+            border-radius: 50px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-lg);
+            animation: badgeBounce 1s var(--bounce) 1s both;
+        }
+
+        @keyframes badgeBounce {
+            0% { 
+                opacity: 0;
+                transform: translateY(-50px) scale(0.5); 
+            }
+            100% { 
+                opacity: 1;
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .result-details {
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .result-item {
+            background: linear-gradient(135deg, rgba(236, 0, 140, 0.05) 0%, rgba(252, 103, 103, 0.05) 100%);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .result-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .result-item h3 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .result-item p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            animation: modalShow 0.3s ease;
+        }
+
+        @keyframes modalShow {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: modalSlide 0.4s var(--bounce);
+        }
+
+        @keyframes modalSlide {
+            from { 
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9); 
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 30px;
+            border-radius: 24px 24px 0 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .answers-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .answer-item {
+            background: #faf5f8;
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid var(--border-color);
+        }
+
+        .answer-item.correct {
+            border-left-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%);
+        }
+
+        .answer-item.incorrect {
+            border-left-color: #ef4444;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(220, 38, 38, 0.05) 100%);
+        }
+
+        .answer-item.skipped {
+            border-left-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(217, 119, 6, 0.05) 100%);
+        }
+
+        .question-number {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .question-title {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .answer-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .answer-status.correct { color: #10b981; }
+        .answer-status.incorrect { color: #ef4444; }
+        .answer-status.skipped { color: #f59e0b; }
+
+        .correct-answer {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        footer {
+            background: var(--primary-gradient);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            opacity: 0.1;
+            animation: floatRandom 20s ease-in-out infinite;
+        }
+
+        @keyframes floatRandom {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(-10px) rotate(180deg); }
+            75% { transform: translateY(-30px) rotate(270deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subject-grid { grid-template-columns: 1fr; }
+            .button-group { flex-direction: column; }
+            .result-details { grid-template-columns: 1fr; }
+            .question-container, .instructions-container, .result-container { 
+                padding: 25px; 
+                margin: 0 15px;
+            }
+            .modal-content { 
+                width: 95%; 
+                margin: 10% auto; 
+            }
+            .modal-body { padding: 20px; }
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Professional elements */
+        .corner-accent {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            overflow: hidden;
+        }
+        
+        .corner-accent::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--primary-gradient);
+            opacity: 0.1;
+        }
+        
+        .corner-top-right {
+            top: -70px;
+            right: -70px;
+            border-bottom-left-radius: 100%;
+        }
+        
+        .corner-bottom-left {
+            bottom: -70px;
+            left: -70px;
+            border-top-right-radius: 100%;
+        }
+        
+        .professional-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 60px; height: 60px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-element" style="width: 40px; height: 40px; top: 20%; right: 15%; animation-delay: 2s;"></div>
+        <div class="floating-element" style="width: 80px; height: 80px; bottom: 20%; left: 20%; animation-delay: 4s;"></div>
+        <div class="floating-element" style="width: 30px; height: 30px; bottom: 30%; right: 10%; animation-delay: 6s;"></div>
+    </div>
+
+    <header>
+        <div class="corner-accent corner-top-right"></div>
+        <div class="corner-accent corner-bottom-left"></div>
+        <div class="professional-badge">PROFESSIONAL EDITION</div>
+        
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-square-full"></i>
+                    <div>
+                        <div>ASquare Technologies</div>
+                        <div class="logo-subtitle">Professional MockTest Platform</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Landing Page -->
+        <section id="landing-page" class="page active-page">
+            <h1>Choose Your Expertise</h1>
+            <p class="intro-text">
+                Challenge yourself with our comprehensive mock tests designed by industry experts. 
+                Each assessment contains 10 carefully crafted questions with detailed explanations 
+                to enhance your learning experience.
+            </p>
+            
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="business-analytics">
+                    <div class="subject-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Business Analytics</h3>
+                    <p>Master business intelligence, KPI analysis, and data-driven strategic decision making for modern enterprises</p>
+                </div>
+                
+                <div class="subject-card" data-subject="data-analytics">
+                    <div class="subject-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Data Analytics</h3>
+                    <p>Excel in statistical analysis, data visualization, and insights generation from complex datasets</p>
+                </div>
+                
+                <div class="subject-card" data-subject="data-science">
+                    <div class="subject-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Science</h3>
+                    <p>Advance your skills in machine learning, predictive modeling, and algorithmic problem solving</p>
+                </div>
+                
+                <div class="subject-card" data-subject="generative-ai">
+                    <div class="subject-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Generative AI</h3>
+                    <p>Explore cutting-edge AI technologies, neural networks, and next-generation content generation</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions Page -->
+        <section id="instructions-page" class="page">
+            <h1>Assessment Guidelines</h1>
+            
+            <div class="instructions-container">
+                <h2>Please review the instructions carefully</h2>
+                
+                <ul class="instructions-list">
+                    <li><i class="fas fa-question-circle"></i> <span>Total Questions: <strong>10 comprehensive questions</strong></span></li>
+                    <li><i class="fas fa-clock"></i> <span>Time Allocation: <strong>1 minute per question</strong></span></li>
+                    <li><i class="fas fa-stopwatch"></i> <span>Total Duration: <strong>10 minutes maximum</strong></span></li>
+                    <li><i class="fas fa-star"></i> <span>Scoring: <strong>1 point per correct answer</strong></span></li>
+                    <li><i class="fas fa-shield-alt"></i> <span>No penalty for incorrect responses</span></li>
+                    <li><i class="fas fa-forward"></i> <span>Linear progression - no backtracking allowed</span></li>
+                    <li><i class="fas fa-eye"></i> <span>Detailed review available after completion</span></li>
+                    <li><i class="fas fa-trophy"></i> <span>Instant results with performance analytics</span></li>
+                </ul>
+                
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="back-button">
+                        <i class="fas fa-arrow-left"></i> Back to Subjects
+                    </button>
+                    <button class="btn btn-primary" id="start-test-button">
+                        Begin Assessment <i class="fas fa-rocket"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Question Page -->
+        <section id="question-page" class="page">
+            <h1 id="question-subject">Assessment in Progress</h1>
+            
+            <div class="question-container">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Question <span id="current-question">1</span> of 10</span>
+                        <span id="progress-percent">10%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="timer" id="timer">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span id="time-remaining">01:00</span>
+                </div>
+                
+                <div class="question-text" id="question-text">
+                    Loading question...
+                </div>
+                
+                <div class="options-container" id="options-container">
+                    <!-- Options will be loaded here -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <div></div>
+                    <button class="btn btn-primary" id="next-button" disabled>
+                        Next Question <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-primary" id="submit-test-button" style="display: none;">
+                        Submit Assessment <i class="fas fa-flag-checkered"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Page -->
+        <section id="result-page" class="page">
+            <h1>Assessment Complete</h1>
+            
+            <div class="result-container">
+                <div class="score-circle">
+                    <div class="score-value" id="score-value">0</div>
+                    <div class="score-total">out of 10</div>
+                </div>
+                
+                <h2 id="result-percentage">0%</h2>
+                
+                <div class="badge" id="congratulations-badge">
+                    <i class="fas fa-trophy"></i> Outstanding Performance!
+                </div>
+                
+                <div class="result-details">
+                    <div class="result-item">
+                        <h3>Correct Answers</h3>
+                        <p id="correct-answers">0</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Incorrect Answers</h3>
+                        <p id="wrong-answers">0</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Skipped Questions</h3>
+                        <p id="skipped-questions">0</p>
+                    </div>
+                    <div class="result-item">
+                        <h3>Time Utilized</h3>
+                        <p id="time-taken">00:00</p>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="view-answers-button">
+                        <i class="fas fa-eye"></i> Review Answers
+                    </button>
+                    <button class="btn btn-secondary" id="retake-button">
+                        <i class="fas fa-redo"></i> Retake Assessment
+                    </button>
+                    <button class="btn btn-primary" id="home-button">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Answer Review Modal -->
+    <div id="answers-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Detailed Answer Review</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="answers-grid" id="answers-grid">
+                    <!-- Answers will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 ASquare Technologies - Professional MockTest Platform. Empowering learners worldwide.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Comprehensive question database
+        const questions = {
+            "business-analytics": [
+                {
+                    question: "What is the primary objective of business analytics?",
+                    options: [
+                        "To collect and store business data",
+                        "To support data-driven decision making",
+                        "To create beautiful visualizations",
+                        "To replace human judgment entirely"
+                    ],
+                    correct: 1,
+                    explanation: "Business analytics primarily aims to support data-driven decision making by analyzing data to provide actionable insights for business strategy and operations."
+                },
+                {
+                    question: "Which type of analytics answers the question 'What happened?'",
+                    options: [
+                        "Predictive Analytics",
+                        "Prescriptive Analytics", 
+                        "Descriptive Analytics",
+                        "Diagnostic Analytics"
+                    ],
+                    correct: 2,
+                    explanation: "Descriptive analytics focuses on summarizing and describing what has happened in the past using historical data."
+                },
+                {
+                    question: "What does KPI stand for in business analytics?",
+                    options: [
+                        "Key Performance Indicator",
+                        "Knowledge Process Integration",
+                        "Key Process Intelligence", 
+                        "Knowledge Performance Index"
+                    ],
+                    correct: 0,
+                    explanation: "KPI stands for Key Performance Indicator, which are measurable values that demonstrate how effectively a company is achieving key business objectives."
+                },
+                {
+                    question: "Which analytics approach uses historical data to predict future outcomes?",
+                    options: [
+                        "Descriptive Analytics",
+                        "Diagnostic Analytics",
+                        "Predictive Analytics",
+                        "Cognitive Analytics"
+                    ],
+                    correct: 2,
+                    explanation: "Predictive analytics uses statistical modeling and machine learning techniques to analyze historical data and make predictions about future events."
+                },
+                {
+                    question: "What is a dashboard in business analytics?",
+                    options: [
+                        "A data collection tool",
+                        "A visual display of key metrics and KPIs",
+                        "A database management system",
+                        "A statistical analysis method"
+                    ],
+                    correct: 1,
+                    explanation: "A dashboard is a visual display tool that presents key metrics, KPIs, and other important data points in an easy-to-understand format for quick decision making."
+                },
+                {
+                    question: "Which of the following is NOT a common business analytics tool?",
+                    options: [
+                        "Tableau",
+                        "Power BI",
+                        "Photoshop",
+                        "QlikView"
+                    ],
+                    correct: 2,
+                    explanation: "Photoshop is a photo editing software, not a business analytics tool. Tableau, Power BI, and QlikView are all popular business intelligence and analytics platforms."
+                },
+                {
+                    question: "What is the main purpose of A/B testing in business analytics?",
+                    options: [
+                        "To compare two versions and determine which performs better",
+                        "To analyze customer demographics",
+                        "To predict future sales",
+                        "To optimize database performance"
+                    ],
+                    correct: 0,
+                    explanation: "A/B testing involves comparing two versions of something (like a webpage or email) to determine which one performs better based on specific metrics."
+                },
+                {
+                    question: "Which metric is most commonly used to measure customer loyalty?",
+                    options: [
+                        "Customer Acquisition Cost (CAC)",
+                        "Net Promoter Score (NPS)",
+                        "Average Order Value (AOV)",
+                        "Click-through Rate (CTR)"
+                    ],
+                    correct: 1,
+                    explanation: "Net Promoter Score (NPS) is widely used to measure customer loyalty and satisfaction by asking customers how likely they are to recommend a company to others."
+                },
+                {
+                    question: "What does ROI measure in business analytics?",
+                    options: [
+                        "Rate of Investment",
+                        "Return on Investment",
+                        "Risk of Investment",
+                        "Range of Investment"
+                    ],
+                    correct: 1,
+                    explanation: "ROI stands for Return on Investment, which measures the efficiency of an investment by comparing the gain or loss relative to its cost."
+                },
+                {
+                    question: "Which analysis technique helps identify the root cause of a problem?",
+                    options: [
+                        "Trend Analysis",
+                        "Cohort Analysis",
+                        "Root Cause Analysis",
+                        "Sentiment Analysis"
+                    ],
+                    correct: 2,
+                    explanation: "Root Cause Analysis is a systematic approach to identifying the underlying causes of problems or events, helping prevent recurrence."
+                }
+            ],
+            "data-analytics": [
+                {
+                    question: "Which of the following is NOT a type of data visualization?",
+                    options: [
+                        "Bar Chart",
+                        "Pie Chart", 
+                        "SQL Query",
+                        "Scatter Plot"
+                    ],
+                    correct: 2,
+                    explanation: "SQL Query is a database command language, not a visualization type. Bar charts, pie charts, and scatter plots are all common data visualization methods."
+                },
+                {
+                    question: "What does ETL stand for in data analytics?",
+                    options: [
+                        "Extract, Transform, Load",
+                        "Enter, Transfer, Leave",
+                        "Extract, Transfer, Load", 
+                        "Enter, Transform, Leave"
+                    ],
+                    correct: 0,
+                    explanation: "ETL stands for Extract, Transform, Load - the process of extracting data from sources, transforming it to fit operational needs, and loading it into a destination system."
+                },
+                {
+                    question: "Which measure of central tendency is most affected by outliers?",
+                    options: [
+                        "Mean",
+                        "Median",
+                        "Mode",
+                        "Range"
+                    ],
+                    correct: 0,
+                    explanation: "The mean is most affected by outliers because it includes all values in its calculation, while median and mode are more robust to extreme values."
+                },
+                {
+                    question: "What is the purpose of data normalization?",
+                    options: [
+                        "To increase data volume",
+                        "To standardize data scales and ranges",
+                        "To create data backups",
+                        "To encrypt sensitive data"
+                    ],
+                    correct: 1,
+                    explanation: "Data normalization standardizes data to a common scale or range, making it easier to compare and analyze different variables with different units or scales."
+                },
+                {
+                    question: "Which correlation coefficient value indicates the strongest relationship?",
+                    options: [
+                        "0.3",
+                        "-0.7",
+                        "0.5",
+                        "0.1"
+                    ],
+                    correct: 1,
+                    explanation: "Correlation strength is determined by the absolute value. -0.7 has the highest absolute value (0.7), indicating the strongest relationship among the options."
+                },
+                {
+                    question: "What is a histogram used to display?",
+                    options: [
+                        "Relationship between two variables",
+                        "Distribution of a single variable",
+                        "Trend over time",
+                        "Categorical data proportions"
+                    ],
+                    correct: 1,
+                    explanation: "A histogram displays the distribution of a single continuous variable by showing the frequency of data points within specific ranges or bins."
+                },
+                {
+                    question: "Which of these is a measure of data variability?",
+                    options: [
+                        "Mean",
+                        "Median",
+                        "Standard Deviation",
+                        "Mode"
+                    ],
+                    correct: 2,
+                    explanation: "Standard deviation measures how spread out data points are from the mean, making it a key measure of data variability or dispersion."
+                },
+                {
+                    question: "What does OLAP stand for in data analytics?",
+                    options: [
+                        "Online Analytical Processing",
+                        "Offline Analytical Processing",
+                        "Online Application Programming",
+                        "Optimal Linear Analysis Process"
+                    ],
+                    correct: 0,
+                    explanation: "OLAP stands for Online Analytical Processing, which refers to technology that enables multidimensional analysis of business data."
+                },
+                {
+                    question: "Which technique is used to handle missing data by using other variables?",
+                    options: [
+                        "Data deletion",
+                        "Data imputation",
+                        "Data encryption",
+                        "Data compression"
+                    ],
+                    correct: 1,
+                    explanation: "Data imputation involves filling in missing values using various techniques like mean substitution, regression, or other statistical methods based on available data."
+                },
+                {
+                    question: "What is the primary purpose of data cleansing?",
+                    options: [
+                        "To increase data storage capacity",
+                        "To improve data quality and accuracy",
+                        "To reduce data processing time",
+                        "To enhance data security"
+                    ],
+                    correct: 1,
+                    explanation: "Data cleansing (or data cleaning) involves identifying and correcting or removing inaccurate, incomplete, or irrelevant data to improve overall data quality."
+                }
+            ],
+            "data-science": [
+                {
+                    question: "Which programming language is most commonly used in data science?",
+                    options: [
+                        "Java",
+                        "Python", 
+                        "C++",
+                        "JavaScript"
+                    ],
+                    correct: 1,
+                    explanation: "Python is the most popular programming language in data science due to its extensive libraries (pandas, scikit-learn, matplotlib) and ease of use for data manipulation and machine learning."
+                },
+                {
+                    question: "What does overfitting mean in machine learning?",
+                    options: [
+                        "Model performs well on training data but poorly on new data",
+                        "Model performs poorly on all data",
+                        "Model is too simple to capture patterns",
+                        "Model takes too long to train"
+                    ],
+                    correct: 0,
+                    explanation: "Overfitting occurs when a model learns the training data too well, including noise and outliers, leading to poor performance on new, unseen data."
+                },
+                {
+                    question: "Which algorithm is commonly used for classification problems?",
+                    options: [
+                        "Linear Regression",
+                        "K-means Clustering",
+                        "Random Forest",
+                        "Principal Component Analysis"
+                    ],
+                    correct: 2,
+                    explanation: "Random Forest is a popular ensemble method used for classification (and regression) problems, combining multiple decision trees to improve prediction accuracy."
+                },
+                {
+                    question: "What is the purpose of cross-validation?",
+                    options: [
+                        "To increase training speed",
+                        "To evaluate model performance and reduce overfitting",
+                        "To clean the dataset",
+                        "To visualize data patterns"
+                    ],
+                    correct: 1,
+                    explanation: "Cross-validation is used to assess how well a model generalizes to independent datasets by training and testing on different subsets of the data."
+                },
+                {
+                    question: "Which evaluation metric is appropriate for imbalanced classification datasets?",
+                    options: [
+                        "Accuracy",
+                        "F1-score",
+                        "Mean Squared Error",
+                        "R-squared"
+                    ],
+                    correct: 1,
+                    explanation: "F1-score is the harmonic mean of precision and recall, making it more suitable for imbalanced datasets where accuracy can be misleading."
+                },
+                {
+                    question: "What is feature engineering?",
+                    options: [
+                        "Building new models",
+                        "Creating or transforming variables to improve model performance",
+                        "Collecting more data",
+                        "Optimizing computer hardware"
+                    ],
+                    correct: 1,
+                    explanation: "Feature engineering involves creating new features or transforming existing ones to better represent the underlying problem and improve model performance."
+                },
+                {
+                    question: "Which technique is used to reduce dimensionality in datasets?",
+                    options: [
+                        "Linear Regression",
+                        "Decision Trees",
+                        "Principal Component Analysis (PCA)",
+                        "Naive Bayes"
+                    ],
+                    correct: 2,
+                    explanation: "PCA is a dimensionality reduction technique that transforms data to lower-dimensional space while preserving most of the variance in the original data."
+                },
+                {
+                    question: "What is the difference between supervised and unsupervised learning?",
+                    options: [
+                        "Supervised uses labeled data, unsupervised uses unlabeled data",
+                        "Supervised is faster than unsupervised",
+                        "Supervised uses more data than unsupervised",
+                        "There is no difference"
+                    ],
+                    correct: 0,
+                    explanation: "Supervised learning uses labeled training data to learn relationships, while unsupervised learning finds hidden patterns in unlabeled data."
+                },
+                {
+                    question: "Which algorithm is best suited for finding groups or clusters in data?",
+                    options: [
+                        "Logistic Regression",
+                        "K-means Clustering",
+                        "Support Vector Machines",
+                        "Neural Networks"
+                    ],
+                    correct: 1,
+                    explanation: "K-means clustering is specifically designed to partition data into k clusters based on feature similarity, making it ideal for finding groups in data."
+                },
+                {
+                    question: "What is the purpose of regularization in machine learning?",
+                    options: [
+                        "To increase model complexity",
+                        "To prevent overfitting by adding penalty terms",
+                        "To speed up training",
+                        "To increase accuracy on training data"
+                    ],
+                    correct: 1,
+                    explanation: "Regularization adds penalty terms to the loss function to prevent overfitting by discouraging overly complex models that memorize training data."
+                }
+            ],
+            "generative-ai": [
+                {
+                    question: "What does GPT stand for in AI?",
+                    options: [
+                        "Generative Pre-trained Transformer",
+                        "General Programmed Tool", 
+                        "Generative Programming Technology",
+                        "General Purpose Technology"
+                    ],
+                    correct: 0,
+                    explanation: "GPT stands for Generative Pre-trained Transformer, referring to a type of neural network architecture that's pre-trained on large text datasets for generating human-like text."
+                },
+                {
+                    question: "Which architecture is commonly used in modern generative AI models?",
+                    options: [
+                        "Convolutional Neural Networks",
+                        "Transformer",
+                        "Recurrent Neural Networks",
+                        "Support Vector Machines"
+                    ],
+                    correct: 1,
+                    explanation: "Transformer architecture, introduced in 'Attention Is All You Need', is the foundation of most modern generative AI models like GPT, BERT, and others."
+                },
+                {
+                    question: "What is the attention mechanism in neural networks?",
+                    options: [
+                        "A way to focus on relevant parts of input data",
+                        "A method to increase training speed",
+                        "A technique for data preprocessing",
+                        "A way to compress models"
+                    ],
+                    correct: 0,
+                    explanation: "The attention mechanism allows models to focus on relevant parts of the input when generating each part of the output, improving performance on sequential data."
+                },
+                {
+                    question: "What is prompt engineering?",
+                    options: [
+                        "Building AI hardware",
+                        "Designing effective inputs to guide AI model outputs",
+                        "Training new AI models",
+                        "Optimizing model parameters"
+                    ],
+                    correct: 1,
+                    explanation: "Prompt engineering involves crafting effective prompts or inputs to guide AI models toward producing desired outputs, maximizing their utility and accuracy."
+                },
+                {
+                    question: "Which type of AI model is DALL-E?",
+                    options: [
+                        "Text generation model",
+                        "Image generation model",
+                        "Speech recognition model",
+                        "Translation model"
+                    ],
+                    correct: 1,
+                    explanation: "DALL-E is an image generation model that creates images from textual descriptions using generative AI techniques."
+                },
+                {
+                    question: "What is fine-tuning in the context of generative AI?",
+                    options: [
+                        "Adjusting model parameters for specific tasks",
+                        "Increasing model size",
+                        "Reducing computational requirements",
+                        "Improving data quality"
+                    ],
+                    correct: 0,
+                    explanation: "Fine-tuning involves training a pre-trained model on specific data or tasks to adapt it for particular use cases while leveraging existing learned knowledge."
+                },
+                {
+                    question: "What is a token in natural language processing?",
+                    options: [
+                        "A security key",
+                        "A unit of text (word, subword, or character)",
+                        "A type of neural network",
+                        "A data preprocessing step"
+                    ],
+                    correct: 1,
+                    explanation: "A token is a basic unit of text that models process, which can be words, subwords, or characters, depending on the tokenization strategy used."
+                },
+                {
+                    question: "What distinguishes generative AI from discriminative AI?",
+                    options: [
+                        "Generative AI creates new content, discriminative AI classifies existing content",
+                        "Generative AI is faster than discriminative AI",
+                        "Generative AI uses less data than discriminative AI",
+                        "There is no difference"
+                    ],
+                    correct: 0,
+                    explanation: "Generative AI models learn to create new content similar to training data, while discriminative models learn to classify or distinguish between different types of existing data."
+                },
+                {
+                    question: "What is the primary challenge with AI hallucination?",
+                    options: [
+                        "Models run too slowly",
+                        "Models generate false or nonsensical information",
+                        "Models use too much memory",
+                        "Models are too expensive to run"
+                    ],
+                    correct: 1,
+                    explanation: "AI hallucination refers to when models generate information that appears plausible but is actually false, inaccurate, or nonsensical, posing reliability challenges."
+                },
+                {
+                    question: "What is the purpose of RLHF (Reinforcement Learning from Human Feedback)?",
+                    options: [
+                        "To speed up model training",
+                        "To align AI models with human values and preferences",
+                        "To reduce model size",
+                        "To improve data collection"
+                    ],
+                    correct: 1,
+                    explanation: "RLHF is used to train AI models to produce outputs that align with human values and preferences by incorporating human feedback into the training process."
+                }
+            ]
+        };
+
+        // Current test state
+        let currentSubject = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let timeRemaining = 60;
+        let startTime = null;
+        let testQuestions = [];
+
+        // DOM elements
+        const pages = document.querySelectorAll('.page');
+        const subjectCards = document.querySelectorAll('.subject-card');
+        const backButton = document.getElementById('back-button');
+        const startTestButton = document.getElementById('start-test-button');
+        const nextButton = document.getElementById('next-button');
+        const submitTestButton = document.getElementById('submit-test-button');
+        const retakeButton = document.getElementById('retake-button');
+        const homeButton = document.getElementById('home-button');
+        const viewAnswersButton = document.getElementById('view-answers-button');
+        const questionSubject = document.getElementById('question-subject');
+        const currentQuestionElement = document.getElementById('current-question');
+        const progressPercent = document.getElementById('progress-percent');
+        const progressFill = document.getElementById('progress-fill');
+        const timeRemainingElement = document.getElementById('time-remaining');
+        const timerElement = document.getElementById('timer');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const scoreValue = document.getElementById('score-value');
+        const resultPercentage = document.getElementById('result-percentage');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const wrongAnswersElement = document.getElementById('wrong-answers');
+        const skippedQuestionsElement = document.getElementById('skipped-questions');
+        const timeTakenElement = document.getElementById('time-taken');
+        const congratulationsBadge = document.getElementById('congratulations-badge');
+        
+        // Modal elements
+        const answersModal = document.getElementById('answers-modal');
+        const answersGrid = document.getElementById('answers-grid');
+        const closeModal = document.querySelector('.close');
+
+        // Initialize event listeners
+        function init() {
+            // Subject selection
+            subjectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    currentSubject = card.getAttribute('data-subject');
+                    showPage('instructions-page');
+                    
+                    // Set subject name on question page
+                    const subjectName = card.querySelector('h3').textContent;
+                    questionSubject.textContent = `${subjectName} Assessment`;
+                });
+            });
+
+            // Navigation buttons
+            backButton.addEventListener('click', () => showPage('landing-page'));
+            startTestButton.addEventListener('click', startTest);
+            nextButton.addEventListener('click', nextQuestion);
+            submitTestButton.addEventListener('click', submitTest);
+            retakeButton.addEventListener('click', () => startTest());
+            homeButton.addEventListener('click', () => showPage('landing-page'));
+            viewAnswersButton.addEventListener('click', showAnswersModal);
+
+            // Modal controls
+            closeModal.addEventListener('click', () => answersModal.style.display = 'none');
+            window.addEventListener('click', (e) => {
+                if (e.target === answersModal) {
+                    answersModal.style.display = 'none';
+                }
+            });
+
+            // Option selection
+            optionsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('option')) {
+                    const options = document.querySelectorAll('.option');
+                    options.forEach(opt => opt.classList.remove('selected'));
+                    e.target.classList.add('selected');
+                    
+                    // Store the answer
+                    const selectedOption = parseInt(e.target.getAttribute('data-value'));
+                    userAnswers[currentQuestionIndex] = selectedOption;
+                    
+                    // Enable next button
+                    nextButton.disabled = false;
+                }
+            });
+        }
+
+        // Show specific page and hide others
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Reset timer if moving away from question page
+            if (pageId !== 'question-page') {
+                clearInterval(timerInterval);
+            }
+        }
+
+        // Start the test
+        function startTest() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            testQuestions = [...questions[currentSubject]]; // Copy questions
+            startTime = new Date();
+            showPage('question-page');
+            loadQuestion();
+            startTimer();
+        }
+
+        // Load current question
+        function loadQuestion() {
+            const question = testQuestions[currentQuestionIndex];
+            
+            // Update progress
+            currentQuestionElement.textContent = currentQuestionIndex + 1;
+            const progress = ((currentQuestionIndex + 1) / testQuestions.length) * 100;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+            progressFill.style.width = `${progress}%`;
+            
+            // Set question text
+            questionText.textContent = question.question;
+            
+            // Set options
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.classList.add('option');
+                optionElement.setAttribute('data-value', index);
+                optionElement.textContent = option;
+                
+                // Mark if previously selected
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionElement.classList.add('selected');
+                }
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update navigation buttons
+            nextButton.disabled = userAnswers[currentQuestionIndex] === undefined;
+            nextButton.style.display = currentQuestionIndex < testQuestions.length - 1 ? 'flex' : 'none';
+            submitTestButton.style.display = currentQuestionIndex === testQuestions.length - 1 ? 'flex' : 'none';
+            
+            // Reset and start timer
+            resetTimer();
+        }
+
+        // Move to next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        // Start the timer for current question
+        function startTimer() {
+            resetTimer();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                // Change timer appearance when time is running low
+                if (timeRemaining <= 15) {
+                    timerElement.classList.add('warning');
+                } else {
+                    timerElement.classList.remove('warning');
+                }
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    if (currentQuestionIndex < testQuestions.length - 1) {
+                        nextQuestion();
+                    } else {
+                        submitTest();
+                    }
+                }
+            }, 1000);
+        }
+
+        // Reset timer to 60 seconds
+        function resetTimer() {
+            timeRemaining = 60;
+            timerElement.classList.remove('warning');
+            updateTimerDisplay();
+        }
+
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timeRemainingElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Submit the test and show results
+        function submitTest() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            let correctCount = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === testQuestions[index].correct) {
+                    correctCount++;
+                }
+            });
+            
+            const wrongCount = userAnswers.filter((answer, index) => 
+                answer !== undefined && answer !== testQuestions[index].correct
+            ).length;
+            
+            const skippedCount = userAnswers.filter(answer => answer === undefined).length;
+            const scorePercent = Math.round((correctCount / testQuestions.length) * 100);
+            
+            // Calculate time taken
+            const endTime = new Date();
+            const timeTaken = Math.floor((endTime - startTime) / 1000);
+            const minutesTaken = Math.floor(timeTaken / 60);
+            const secondsTaken = timeTaken % 60;
+            
+            // Update result page
+            scoreValue.textContent = correctCount;
+            resultPercentage.textContent = `${scorePercent}%`;
+            correctAnswersElement.textContent = correctCount;
+            wrongAnswersElement.textContent = wrongCount;
+            skippedQuestionsElement.textContent = skippedCount;
+            timeTakenElement.textContent = `${minutesTaken.toString().padStart(2, '0')}:${secondsTaken.toString().padStart(2, '0')}`;
+            
+            // Update congratulations badge based on performance
+            if (scorePercent >= 90) {
+                congratulationsBadge.innerHTML = '<i class="fas fa-trophy"></i> Outstanding Performance!';
+                congratulationsBadge.style.display = 'flex';
+                createConfetti();
+            } else if (scorePercent >= 70) {
+                congratulationsBadge.innerHTML = '<i class="fas fa-medal"></i> Great Job!';
+                congratulationsBadge.style.display = 'flex';
+            } else if (scorePercent >= 50) {
+                congratulationsBadge.innerHTML = '<i class="fas fa-thumbs-up"></i> Good Effort!';
+                congratulationsBadge.style.display = 'flex';
+            } else {
+                congratulationsBadge.style.display = 'none';
+            }
+            
+            showPage('result-page');
+        }
+
+        // Create confetti animation for excellent performance
+        function createConfetti() {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.classList.add('confetti');
+            document.body.appendChild(confettiContainer);
+
+            const colors = ['#ec008c', '#fc6767', '#ff6eb4', '#ff8ecd', '#ff5e7d', '#ff8a98'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confettiPiece = document.createElement('div');
+                confettiPiece.classList.add('confetti-piece');
+                confettiPiece.style.left = Math.random() * 100 + '%';
+                confettiPiece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confettiPiece.style.animationDelay = Math.random() * 3 + 's';
+                confettiPiece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confettiContainer.appendChild(confettiPiece);
+            }
+
+            // Remove confetti after animation
+            setTimeout(() => {
+                document.body.removeChild(confettiContainer);
+            }, 5000);
+        }
+
+        // Show answers modal with detailed review
+        function showAnswersModal() {
+            answersGrid.innerHTML = '';
+            
+            testQuestions.forEach((question, index) => {
+                const answerItem = document.createElement('div');
+                answerItem.classList.add('answer-item');
+                
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                const isSkipped = userAnswer === undefined;
+                
+                if (isSkipped) {
+                    answerItem.classList.add('skipped');
+                } else if (isCorrect) {
+                    answerItem.classList.add('correct');
+                } else {
+                    answerItem.classList.add('incorrect');
+                }
+                
+                let statusIcon, statusText, statusClass;
+                if (isSkipped) {
+                    statusIcon = 'fas fa-minus-circle';
+                    statusText = 'Skipped';
+                    statusClass = 'skipped';
+                } else if (isCorrect) {
+                    statusIcon = 'fas fa-check-circle';
+                    statusText = 'Correct';
+                    statusClass = 'correct';
+                } else {
+                    statusIcon = 'fas fa-times-circle';
+                    statusText = 'Incorrect';
+                    statusClass = 'incorrect';
+                }
+                
+                answerItem.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    <div class="question-title">${question.question}</div>
+                    <div class="answer-status ${statusClass}">
+                        <i class="${statusIcon}"></i>
+                        ${statusText}
+                    </div>
+                    ${!isSkipped ? `<div><strong>Your Answer:</strong> ${question.options[userAnswer]}</div>` : ''}
+                    <div><strong>Correct Answer:</strong> ${question.options[question.correct]}</div>
+                    <div class="correct-answer"><strong>Explanation:</strong> ${question.explanation}</div>
+                `;
+                
+                answersGrid.appendChild(answerItem);
+            });
+            
+            answersModal.style.display = 'block';
+        }
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
